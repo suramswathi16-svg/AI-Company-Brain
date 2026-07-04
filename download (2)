@@ -1,0 +1,360 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Logo } from "@/components/logo";
+import {
+  Sparkles,
+  Bot,
+  Shield,
+  Zap,
+  Clock,
+  BarChart3,
+  Users2,
+  MessageSquare,
+  ArrowRight,
+  Check,
+  Star,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "HR Genie — Transforming HR with AI" },
+      {
+        name: "description",
+        content:
+          "HR Genie is an AI-powered HR assistant that streamlines leave, attendance, policies and employee support for modern teams.",
+      },
+      { property: "og:title", content: "HR Genie — Transforming HR with AI" },
+      {
+        property: "og:description",
+        content:
+          "AI-powered HR assistant for employees and HR teams — leave, attendance, policies, and intelligent support in one workspace.",
+      },
+    ],
+  }),
+  component: Landing,
+});
+
+const features = [
+  { icon: Bot, title: "AI HR Assistant", desc: "Chat naturally to apply for leave, check payroll, or ask about policies — 24/7." },
+  { icon: CalendarIcon(), title: "Smart Leave", desc: "Auto-draft leave emails, track balances, and route approvals instantly." },
+  { icon: BarChart3, title: "Live Analytics", desc: "Attendance, headcount, and engagement metrics streamed in real time." },
+  { icon: Shield, title: "Enterprise Security", desc: "SOC 2 aligned, encrypted at rest, and role-based access controls." },
+  { icon: Zap, title: "Blazing Fast", desc: "Sub-second responses across every workflow, on any device." },
+  { icon: MessageSquare, title: "Policy Copilot", desc: "Semantic search across every HR policy with cited sources." },
+];
+
+function CalendarIcon() {
+  return Clock;
+}
+
+const benefits = [
+  "Reduce HR ticket volume by up to 70%",
+  "Employees get instant, always-on answers",
+  "One dashboard for HR to manage everything",
+  "Beautiful, mobile-first employee experience",
+  "Ships with policy templates and workflows",
+  "Fits teams of 20 to 20,000",
+];
+
+const testimonials = [
+  {
+    name: "Priya Nair",
+    role: "Head of People, Northwind",
+    quote:
+      "HR Genie cut our repetitive tickets in half within a month. Our team finally has time for actual people work.",
+    avatar: "https://i.pravatar.cc/100?img=47",
+  },
+  {
+    name: "Marcus Lee",
+    role: "COO, Beacon Labs",
+    quote:
+      "The AI assistant feels like a real teammate. Employees stopped Slacking HR at midnight — it just handles it.",
+    avatar: "https://i.pravatar.cc/100?img=33",
+  },
+  {
+    name: "Sara Ahmed",
+    role: "HRBP, Vertex Studios",
+    quote:
+      "Setup took an afternoon. The leave workflow alone paid for the entire platform in the first quarter.",
+    avatar: "https://i.pravatar.cc/100?img=48",
+  },
+];
+
+const faqs = [
+  { q: "Is HR Genie secure enough for enterprise use?", a: "Yes. We're SOC 2 aligned with role-based access, audit logs, and encryption at rest and in transit." },
+  { q: "Can the AI answer questions from our own policies?", a: "Absolutely. Upload or connect your policy library and the assistant answers with cited sources." },
+  { q: "Does it integrate with our HRIS?", a: "HR Genie ships with connectors for the major HRIS platforms and a REST API for anything custom." },
+  { q: "How long does implementation take?", a: "Most teams are live in under a week. Our template workflows cover leave, attendance and onboarding out of the box." },
+  { q: "What languages does the assistant support?", a: "Over 40 languages — employees can chat in whatever they're most comfortable with." },
+];
+
+function Landing() {
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Nav */}
+      <nav className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between">
+          <Logo />
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
+            <a href="#features" className="hover:text-foreground transition">Features</a>
+            <a href="#benefits" className="hover:text-foreground transition">Benefits</a>
+            <a href="#testimonials" className="hover:text-foreground transition">Customers</a>
+            <a href="#faq" className="hover:text-foreground transition">FAQ</a>
+            <a href="#contact" className="hover:text-foreground transition">Contact</a>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" asChild className="hidden sm:inline-flex">
+              <Link to="/login">Sign in</Link>
+            </Button>
+            <Button asChild className="bg-gradient-brand shadow-glow border-0">
+              <Link to="/signup">Get Started <ArrowRight className="ml-1 h-4 w-4" /></Link>
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 bg-gradient-soft opacity-70" />
+        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-primary/20 blur-3xl -z-10" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-secondary/20 blur-3xl -z-10" />
+
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/60 backdrop-blur px-3 py-1.5 text-xs font-medium mb-6">
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              Now with GPT-powered policy search
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+              Transforming{" "}
+              <span className="text-gradient-brand">Human Resources</span>{" "}
+              with Artificial Intelligence
+            </h1>
+            <p className="mt-6 text-lg text-muted-foreground max-w-xl">
+              HR Genie is the AI teammate your people team has been waiting for.
+              Automate leave, attendance, and policy questions — and give every
+              employee an always-on HR expert in their pocket.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button size="lg" asChild className="bg-gradient-brand shadow-glow border-0 h-12 px-6">
+                <Link to="/signup">Get Started Free <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild className="h-12 px-6">
+                <a href="#features">Learn More</a>
+              </Button>
+            </div>
+            <div className="mt-8 flex items-center gap-6 text-sm text-muted-foreground">
+              <div className="flex -space-x-2">
+                {[11, 12, 13, 14, 15].map((i) => (
+                  <img key={i} src={`https://i.pravatar.cc/40?img=${i}`} className="h-8 w-8 rounded-full ring-2 ring-background" alt="" />
+                ))}
+              </div>
+              <div>
+                <div className="flex items-center gap-1 text-warning">
+                  {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-warning" />)}
+                </div>
+                Loved by 2,500+ HR teams
+              </div>
+            </div>
+          </div>
+
+          {/* AI illustration */}
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-brand rounded-3xl blur-3xl opacity-30" />
+            <Card className="relative glass p-6 rounded-3xl shadow-glow border-border/60">
+              <div className="flex items-center gap-3 pb-4 border-b border-border/60">
+                <div className="h-10 w-10 rounded-xl bg-gradient-brand grid place-items-center shadow-glow">
+                  <Bot className="h-5 w-5 text-primary-foreground" />
+                </div>
+                <div>
+                  <div className="font-semibold text-sm">Genie Assistant</div>
+                  <div className="text-xs text-muted-foreground flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" /> Online
+                  </div>
+                </div>
+              </div>
+              <div className="pt-4 space-y-3">
+                <div className="flex justify-end">
+                  <div className="bg-gradient-brand text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm max-w-[80%] shadow">
+                    How many casual leaves do I have left?
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <div className="h-8 w-8 shrink-0 rounded-lg bg-accent grid place-items-center">
+                    <Bot className="h-4 w-4 text-primary" />
+                  </div>
+                  <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm max-w-[80%]">
+                    You have <b>8 casual</b> and <b>12 earned</b> leaves remaining this year. Want me to draft a leave request?
+                  </div>
+                </div>
+                <div className="flex justify-end">
+                  <div className="bg-gradient-brand text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm max-w-[80%] shadow">
+                    Yes — for Dec 22 to Dec 26
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <div className="h-8 w-8 shrink-0 rounded-lg bg-accent grid place-items-center">
+                    <Bot className="h-4 w-4 text-primary" />
+                  </div>
+                  <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm max-w-[80%] flex gap-1">
+                    <span className="h-2 w-2 rounded-full bg-muted-foreground/60 animate-bounce [animation-delay:-0.3s]" />
+                    <span className="h-2 w-2 rounded-full bg-muted-foreground/60 animate-bounce [animation-delay:-0.15s]" />
+                    <span className="h-2 w-2 rounded-full bg-muted-foreground/60 animate-bounce" />
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="features" className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
+        <div className="text-center max-w-2xl mx-auto">
+          <div className="text-xs font-semibold tracking-widest uppercase text-primary mb-2">Features</div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Everything modern HR teams need</h2>
+          <p className="mt-4 text-muted-foreground">
+            One elegant workspace covering the full employee lifecycle — powered by AI at every step.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f) => (
+            <Card key={f.title} className="p-6 rounded-2xl border-border/60 hover:shadow-card hover:-translate-y-1 transition-all bg-card">
+              <div className="h-11 w-11 rounded-xl bg-gradient-brand grid place-items-center shadow-glow mb-4">
+                <f.icon className="h-5 w-5 text-primary-foreground" />
+              </div>
+              <h3 className="font-semibold text-lg">{f.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section id="benefits" className="bg-gradient-soft py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="text-xs font-semibold tracking-widest uppercase text-primary mb-2">Benefits</div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Give your people team superpowers</h2>
+            <p className="mt-4 text-muted-foreground">
+              Automate the busywork so HR can focus on the human parts of the job — and employees get instant answers, day or night.
+            </p>
+            <ul className="mt-8 space-y-3">
+              {benefits.map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-brand grid place-items-center mt-0.5">
+                    <Check className="h-3.5 w-3.5 text-primary-foreground" strokeWidth={3} />
+                  </div>
+                  <span className="text-sm">{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { k: "70%", v: "Fewer HR tickets" },
+              { k: "24/7", v: "Employee support" },
+              { k: "40+", v: "Languages" },
+              { k: "5min", v: "To go live" },
+            ].map((s) => (
+              <Card key={s.v} className="p-6 rounded-2xl glass border-border/60">
+                <div className="text-4xl font-extrabold text-gradient-brand">{s.k}</div>
+                <div className="mt-2 text-sm text-muted-foreground">{s.v}</div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section id="testimonials" className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
+        <div className="text-center max-w-2xl mx-auto">
+          <div className="text-xs font-semibold tracking-widest uppercase text-primary mb-2">Testimonials</div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Loved by HR teams everywhere</h2>
+        </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <Card key={t.name} className="p-6 rounded-2xl border-border/60 bg-card">
+              <div className="flex text-warning mb-4">
+                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-warning" />)}
+              </div>
+              <p className="text-sm leading-relaxed">"{t.quote}"</p>
+              <div className="mt-6 flex items-center gap-3">
+                <img src={t.avatar} className="h-10 w-10 rounded-full" alt={t.name} />
+                <div>
+                  <div className="font-semibold text-sm">{t.name}</div>
+                  <div className="text-xs text-muted-foreground">{t.role}</div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="bg-gradient-soft py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <div className="text-center mb-10">
+            <div className="text-xs font-semibold tracking-widest uppercase text-primary mb-2">FAQ</div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Questions, answered</h2>
+          </div>
+          <Accordion type="single" collapsible className="space-y-3">
+            {faqs.map((f, i) => (
+              <AccordionItem key={i} value={`item-${i}`} className="rounded-2xl border border-border/60 bg-card px-5">
+                <AccordionTrigger className="text-left font-semibold hover:no-underline">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
+        <Card className="rounded-3xl p-8 sm:p-12 bg-gradient-brand text-primary-foreground border-0 shadow-glow relative overflow-hidden">
+          <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+          <div className="relative grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Ready to meet your new HR teammate?</h2>
+              <p className="mt-4 opacity-90">Start free — no credit card required.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button size="lg" asChild variant="secondary" className="h-12 px-6">
+                  <Link to="/signup">Get Started</Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild className="h-12 px-6 bg-transparent border-white/40 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground">
+                  <a href="mailto:hello@hrgenie.ai">Contact Sales</a>
+                </Button>
+              </div>
+            </div>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3"><Mail className="h-5 w-5" /> hello@hrgenie.ai</div>
+              <div className="flex items-center gap-3"><Phone className="h-5 w-5" /> +1 (415) 555-0132</div>
+              <div className="flex items-center gap-3"><MapPin className="h-5 w-5" /> 500 Market St, San Francisco</div>
+            </div>
+          </div>
+        </Card>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border/60 py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <div className="flex items-center gap-3">
+            <Logo size="sm" />
+          </div>
+          <div>© {new Date().getFullYear()} HR Genie. All rights reserved.</div>
+          <div className="flex items-center gap-4">
+            <a href="#" className="hover:text-foreground">Privacy</a>
+            <a href="#" className="hover:text-foreground">Terms</a>
+            <a href="#" className="hover:text-foreground">Security</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

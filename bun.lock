@@ -1,0 +1,109 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Logo } from "@/components/logo";
+import { ArrowRight, Sparkles, Check } from "lucide-react";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/signup")({
+  head: () => ({ meta: [{ title: "Create account — HR Genie" }] }),
+  component: SignupPage,
+});
+
+function SignupPage() {
+  const navigate = useNavigate();
+  const [role, setRole] = useState<"employee" | "admin">("employee");
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success("Account created — welcome to HR Genie!");
+    navigate({ to: role === "admin" ? "/hr" : "/dashboard" });
+  };
+  return (
+    <div className="min-h-screen grid lg:grid-cols-2">
+      <div className="flex items-center justify-center p-6 sm:p-10 bg-background order-2 lg:order-1">
+        <div className="w-full max-w-md">
+          <div className="lg:hidden mb-8"><Logo /></div>
+          <h1 className="text-3xl font-bold tracking-tight">Create your account</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Start free — no credit card required.</p>
+
+          <Tabs value={role} onValueChange={(v) => setRole(v as any)} className="mt-6">
+            <TabsList className="grid grid-cols-2 w-full">
+              <TabsTrigger value="employee">Employee</TabsTrigger>
+              <TabsTrigger value="admin">HR / Admin</TabsTrigger>
+            </TabsList>
+          </Tabs>
+
+          <Card className="p-6 rounded-2xl border-border/60 mt-6">
+            <form onSubmit={submit} className="space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor="fn">First name</Label>
+                  <Input id="fn" placeholder="Alex" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="ln">Last name</Label>
+                  <Input id="ln" placeholder="Stone" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Work email</Label>
+                <Input id="email" type="email" placeholder="you@company.com" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="pw">Password</Label>
+                <Input id="pw" type="password" placeholder="At least 8 characters" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="cpw">Confirm password</Label>
+                <Input id="cpw" type="password" placeholder="Confirm password" required />
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox id="tos" defaultChecked />
+                <Label htmlFor="tos" className="text-sm font-normal">
+                  I agree to the <a className="text-primary hover:underline" href="#">Terms</a> & <a className="text-primary hover:underline" href="#">Privacy Policy</a>
+                </Label>
+              </div>
+              <Button type="submit" className="w-full h-11 bg-gradient-brand shadow-glow border-0">
+                Create account <ArrowRight className="ml-1 h-4 w-4" />
+              </Button>
+              <Button type="button" variant="outline" className="w-full h-11" onClick={() => toast.info("Google sign-up demo")}>
+                Continue with Google
+              </Button>
+            </form>
+          </Card>
+          <p className="mt-6 text-sm text-center text-muted-foreground">
+            Already have an account? <Link to="/login" className="text-primary font-semibold hover:underline">Sign in</Link>
+          </p>
+        </div>
+      </div>
+
+      <div className="hidden lg:flex relative bg-gradient-brand text-primary-foreground p-12 flex-col justify-between overflow-hidden order-1 lg:order-2">
+        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
+        <Logo size="md" />
+        <div className="relative">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-3 py-1.5 text-xs font-medium mb-6">
+            <Sparkles className="h-3.5 w-3.5" /> Join 2,500+ HR teams
+          </div>
+          <h2 className="text-4xl font-extrabold leading-tight">The AI teammate your people team deserves.</h2>
+          <ul className="mt-8 space-y-3">
+            {["Set up in under 5 minutes", "Free for teams up to 10", "Enterprise-grade security", "Cancel anytime"].map(x => (
+              <li key={x} className="flex items-center gap-3">
+                <div className="h-5 w-5 rounded-full bg-white/25 grid place-items-center">
+                  <Check className="h-3 w-3" strokeWidth={3} />
+                </div>
+                <span>{x}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="text-xs opacity-70">© {new Date().getFullYear()} HR Genie</div>
+      </div>
+    </div>
+  );
+}
